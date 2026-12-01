@@ -21,7 +21,12 @@
  html,body{overflow:hidden;overscroll-behavior:none}
  #viewport{width:100%;height:100dvh;min-height:0;background:#030e27}
  #stage{width:100%!important;height:100%!important;transform:none!important;left:0!important;top:0!important;overflow:hidden;background-image:linear-gradient(180deg,rgba(2,11,32,.94),rgba(3,17,40,.72) 44%,rgba(2,10,30,.89)),url('assets/scenery.png');background-size:cover,auto 100%;background-position:center center,right center}
- #ambient{background:radial-gradient(ellipse at 55% 33%,rgba(7,73,103,.25),transparent 59%);inset:0}
+ /* Mobile background cleanup: conceal the menu and disclaimer baked into the original desktop artwork. */
+ #ambient{inset:0;pointer-events:none;background:
+ linear-gradient(to top,#020b24 0%,rgba(2,11,36,.99) 6%,rgba(2,11,36,.98) 10%,rgba(2,11,36,.70) 16%,transparent 26%),
+ radial-gradient(ellipse 115px 124px at calc(100% - 42px) 88px,#04152f 0%,#04152f 37%,rgba(4,21,47,.96) 56%,rgba(4,21,47,.63) 73%,transparent 100%),
+ radial-gradient(ellipse at 55% 33%,rgba(7,73,103,.25),transparent 59%);}
+
  #wheelBackdrop{display:none}
  #title{top:17px;left:12px;width:calc(100% - 90px);font-size:clamp(25px,6.7vw,35px);line-height:1.18;letter-spacing:-.6px;text-align:center;z-index:4;white-space:nowrap}
  #menuButton{top:12px;right:12px;width:46px;height:46px;font-size:24px;letter-spacing:1px;border-width:1.5px}
