@@ -1,0 +1,1 @@
+Upload scenery.png into this assets folder. The file must be named scenery.png.
