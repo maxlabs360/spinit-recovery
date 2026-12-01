@@ -15,6 +15,46 @@
 #footer{position:absolute;bottom:12px;left:260px;width:1150px;text-align:center;color:#ecf4ff;font-size:17px;font-style:italic;text-shadow:0 2px 7px #001025;z-index:1}
 #overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,5,25,.82);backdrop-filter:blur(13px);z-index:11}#overlay.open{display:flex}#sheet{width:1100px;max-height:820px;overflow:auto;padding:35px;border-radius:26px;background:linear-gradient(135deg,#071a39,#0a1236);border:2px solid var(--glow);box-shadow:0 0 36px var(--glow);position:relative}#sheet h2{margin:0 0 25px;font-size:30px;color:#cfffff}.close{position:absolute;right:20px;top:17px;background:#0a2341;border:1px solid #5cf3ff;border-radius:14px;color:white;padding:8px 18px;font-size:26px}#topicGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.topicBtn{background:linear-gradient(120deg,rgba(22,83,111,.62),rgba(7,18,43,.97));border:1px solid #50e3ef;color:white;text-align:left;border-radius:13px;font-size:18px;padding:13px;min-height:80px}.topicBtn small{font-size:12px;color:#c2e5eb;display:block;margin-top:7px}.topicBtn:disabled{opacity:.45;cursor:not-allowed}#status{position:absolute;left:-9999px}
 #shareMessage{display:none;font-size:14px;line-height:1.35;color:#d9faff;padding:3px 10px 12px;text-align:center}#shareMessage.show{display:block}
+
+/* Phone-only presentation. The original 1672x941 desktop layout is unchanged. */
+@media (max-width: 900px) {
+ html,body{overflow:hidden;overscroll-behavior:none}
+ #viewport{width:100%;height:100dvh;min-height:0;background:#030e27}
+ #stage{width:100%!important;height:100%!important;transform:none!important;left:0!important;top:0!important;overflow:hidden;background-image:linear-gradient(180deg,rgba(2,11,32,.94),rgba(3,17,40,.72) 44%,rgba(2,10,30,.89)),url('assets/scenery.png');background-size:cover,auto 100%;background-position:center center,right center}
+ #ambient{background:radial-gradient(ellipse at 55% 33%,rgba(7,73,103,.25),transparent 59%);inset:0}
+ #wheelBackdrop{display:none}
+ #title{top:17px;left:12px;width:calc(100% - 90px);font-size:clamp(25px,6.7vw,35px);line-height:1.18;letter-spacing:-.6px;text-align:center;z-index:4;white-space:nowrap}
+ #menuButton{top:12px;right:12px;width:46px;height:46px;font-size:24px;letter-spacing:1px;border-width:1.5px}
+ #wheel{left:50%;top:92px;transform:translateX(-50%);width:var(--mobile-wheel,330px);height:var(--mobile-wheel,330px);filter:drop-shadow(0 0 17px rgba(73,229,255,.28))}
+ #spinButton{left:50%;top:calc(92px + var(--mobile-wheel,330px) + 16px);transform:translateX(-50%);width:min(68vw,290px);height:62px;background:linear-gradient(120deg,#003f64 5%,#187cb0 30%,#34168d 80%,#006373);border:2px solid #75f9ff;box-shadow:0 0 17px var(--glow),inset 0 2px 10px rgba(255,255,255,.35);color:white;font-size:30px;font-weight:850;font-style:italic;text-shadow:0 2px 4px #08142a;letter-spacing:.6px;line-height:1;z-index:5}
+ #spinButton:hover{background:linear-gradient(120deg,#03567c,#268fbf,#5b23aa)}
+ #compactTopic{left:5%;top:calc(92px + var(--mobile-wheel,330px) + 90px);width:90%;min-height:90px;max-height:125px;padding:10px 12px;border-radius:15px;gap:3px}
+ #compactTopic .caption{font-size:10px;letter-spacing:1.5px}
+ #topicName,#compactTopic.empty #topicName{font-size:clamp(17px,4.7vw,23px)}
+ #topicQuestion{font-size:clamp(12px,3.5vw,15px);line-height:1.24}
+ #menuPanel{top:67px;right:10px;width:min(320px,calc(100vw - 20px));max-height:calc(100dvh - 80px);padding:12px;border-radius:18px;z-index:10}
+ #menuPanel.open{display:block}
+ #stage.menu-open #compactTopic{visibility:hidden}
+ #footer{display:none}
+ #overlay{position:absolute;inset:0;align-items:stretch;justify-content:center;padding:12px}
+ #sheet{width:100%;max-height:calc(100dvh - 24px);padding:22px 14px;border-radius:17px}
+ #sheet h2{font-size:22px;padding-right:42px}
+ #topicGrid{grid-template-columns:1fr;gap:8px}
+ .topicBtn{font-size:16px;min-height:60px;padding:10px}
+ .close{font-size:22px;padding:5px 12px;right:9px;top:9px}
+}
+@media (max-width:900px) and (orientation:landscape) and (max-height:600px) {
+ #title{top:8px;left:3%;width:43%;font-size:clamp(21px,4.5vh,29px)}
+ #menuButton{top:10px;right:12px}
+ #wheel{left:23%;top:48px;transform:translateX(-50%);width:var(--mobile-wheel,270px);height:var(--mobile-wheel,270px)}
+ #spinButton{left:23%;top:calc(48px + var(--mobile-wheel,270px) + 8px);width: min(34vw,230px);height:44px;font-size:23px}
+ #compactTopic{left:51%;top:clamp(75px,22vh,110px);width:43%;min-height:120px;max-height:calc(100dvh - 100px)}
+ #topicName,#compactTopic.empty #topicName{font-size:clamp(18px,3.8vh,24px)}
+ #topicQuestion{font-size:clamp(12px,2.9vh,16px)}
+ #menuPanel{top:61px;max-height:calc(100dvh - 72px)}
+ #topicGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sheet{max-height:calc(100dvh - 16px)}
+}
 </style></head><body><div id="viewport"><div id="stage">
 <div id="ambient"></div><h1 id="title">SpinIt Recovery</h1><div id="compactTopic" class="empty" aria-live="polite"><div class="caption">SELECTED MEETING TOPIC</div><div id="topicName">Ready to spin</div><div id="topicQuestion"></div></div>
 <div id="wheelBackdrop" aria-hidden="true"></div><canvas id="wheel" width="900" height="900" aria-label="Spinning topic wheel"></canvas><button id="spinButton">SPIN</button><button id="menuButton" aria-label="Open menu" aria-expanded="false">•••</button><div id="menuPanel"><button class="menuTool" id="soundBtn"><span>♫ &nbsp;Sound</span><span id="soundValue">ON</span></button><button class="menuTool" id="listBtn"><span>☷ &nbsp;Topic List</span><span>›</span></button><button class="menuTool" id="shareBtn" type="button"><span>↗ &nbsp;Share App</span><span>⧉</span></button><div id="shareMessage" role="status" aria-live="polite"></div><div class="menuTitle">THEMES</div><div id="themes"></div></div>
@@ -42,12 +82,28 @@ const themes=[
 ];
 const cv=$('wheel'),c=cv.getContext('2d');const TAU=Math.PI*2;let used=[],visible=[0,1,2,3,4,5,6,7],spinAngle=0,spinning=false,winning=-1,themeIndex=0,menuOpen=false,sound=true,audio=null;
 function rnd(n){return Math.floor(Math.random()*n)}function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function resize(){const vw=$('viewport').clientWidth,vh=$('viewport').clientHeight;const scale=Math.min(vw/1672,vh/941);$('stage').style.transform=`scale(${scale})`; $('stage').style.left=`${(vw-1672*scale)/2}px`; $('stage').style.top='0px'}
+function resize(){
+ const vw=$('viewport').clientWidth,vh=$('viewport').clientHeight;
+ if(window.matchMedia('(max-width: 900px)').matches){
+  const landscape=vw>vh&&vh<=600;
+  const wheel=landscape
+   ? Math.max(120,Math.min(vh-106,vw*.43,390))
+   : Math.max(165,Math.min(vw*.93,vh-325,460));
+  $('stage').style.setProperty('--mobile-wheel',wheel+'px');
+  $('stage').style.transform='none';$('stage').style.left='0px';$('stage').style.top='0px';
+ }else{
+  const scale=Math.min(vw/1672,vh/941);
+  $('stage').style.removeProperty('--mobile-wheel');
+  $('stage').style.transform=`scale(${scale})`;
+  $('stage').style.left=`${(vw-1672*scale)/2}px`;
+  $('stage').style.top='0px';
+ }
+}
 window.addEventListener('resize',resize);resize();
 function setTheme(i){themeIndex=i;let t=themes[i];$('stage').style.setProperty('--accent',t.accent);$('stage').style.setProperty('--glow',t.glow);document.querySelectorAll('.themeOption').forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',String(j===i))});try{localStorage.setItem('spinit_theme7',String(i))}catch{}draw()}
 const themeBox=$('themes');themes.forEach((t,i)=>{const b=document.createElement('button');b.className='themeOption';b.style.setProperty('--swatch',t.swatch);b.innerHTML='<span class="dot"></span><span></span>';b.lastElementChild.textContent=t.name;b.addEventListener('click',()=>setTheme(i));themeBox.appendChild(b)});
 try{const v=Number(localStorage.getItem('spinit_theme7'));if(Number.isInteger(v)&&v>=0&&v<themes.length)themeIndex=v}catch{}
-function menu(state){menuOpen=state;$('menuPanel').classList.toggle('open',menuOpen);$('menuButton').setAttribute('aria-expanded',String(menuOpen));$('menuButton').setAttribute('aria-label',menuOpen?'Close menu':'Open menu')}
+function menu(state){menuOpen=state;$('stage').classList.toggle('menu-open',menuOpen);$('menuPanel').classList.toggle('open',menuOpen);$('menuButton').setAttribute('aria-expanded',String(menuOpen));$('menuButton').setAttribute('aria-label',menuOpen?'Close menu':'Open menu')}
 $('menuButton').addEventListener('click',()=>menu(!menuOpen));
 async function shareApplication(){
  const status=$('shareMessage');const local=location.protocol==='file:';
